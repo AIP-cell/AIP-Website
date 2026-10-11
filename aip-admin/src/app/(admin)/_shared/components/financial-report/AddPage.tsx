@@ -70,7 +70,17 @@ export const AddFinancialReportPage = ({
 
   const onSubmit = async (values: TyearSchema) => {
     try {
-      const response = await FinancialReportApi.create(values, reqAuthHeader());
+      const formData = new FormData();
+      if (values.year) formData.append("year", dayjs(values.year).toISOString());
+      formData.append("name", values.name);
+      if (Array.isArray(values.tags)) {
+        values.tags.forEach((tag: string) => formData.append("tags[]", tag));
+      }
+      const reportFiles = values.report as FileList;
+      if (reportFiles && reportFiles.length > 0) {
+        formData.append("report", reportFiles[0]);
+      }
+      const response = await FinancialReportApi.create(formData, reqAuthHeader());
 
       if (response.data.success) {
         toast.success(response.data.message);
@@ -79,7 +89,7 @@ export const AddFinancialReportPage = ({
         toast.error(response.data.message);
       }
     } catch (error: any) {
-      toast.error(error.response.data.message || "errors submitting form");
+      toast.error(error?.response?.data?.message || "Error submitting form");
     }
   };
 

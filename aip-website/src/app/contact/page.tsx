@@ -51,10 +51,7 @@ const page = async () => {
               />
               <WordStaggerAnimation
                 className="font-inter text-h9Copy5/h9Copy4 ~leading-[1.225rem]/[1.4rem] pt-[1.25rem]  text-midGray md:text-gray60"
-                text=" Please fill the form below to connect with a specific office
-                  or department that can best meet your needs. Need to talk to
-                  our team, please use the below information to connect with
-                  them."
+                text="Please fill the form below to connect with our team."
               />
             </div>
           </div>
