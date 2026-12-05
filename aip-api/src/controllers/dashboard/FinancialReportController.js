@@ -23,7 +23,7 @@ export const addFinancialReport = async (req, res, next) => {
 		let filePath;
 
 		req.files?.forEach((file) => {
-			if (file.fieldname === 'report[]') {
+			if (file.fieldname === 'report[]' || file.fieldname === 'report') {
 				filePath = 'uploads' + file.path.split(path.sep + 'uploads')[1];
 			}
 		});

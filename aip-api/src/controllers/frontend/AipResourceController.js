@@ -37,8 +37,11 @@ export const getAipResource = async (req, res, next) => {
 		}
 		let { date } = req.query;
 
+		let dateRange;
 		if (date) {
-			date = dayjs(date, 'DD-MM-YY').tz('Asia/Kolkata').toDate();
+			const startOfMonth = dayjs.tz(date, 'MM-YYYY', 'Asia/Kolkata').startOf('month').toDate();
+			const endOfMonth = dayjs.tz(date, 'MM-YYYY', 'Asia/Kolkata').endOf('month').toDate();
+			dateRange = { $gte: startOfMonth, $lte: endOfMonth };
 		}
 		const tenDaysAgo = new Date();
 		tenDaysAgo.setDate(tenDaysAgo.getDate() - 10);
@@ -113,7 +116,7 @@ export const getAipResource = async (req, res, next) => {
 						$match: {
 							deletedAt: null,
 							isActive: true,
-							...(date && { date: { $eq: new Date(date) } }),
+							...(dateRange && { date: dateRange }),
 							...(c_type && { typeOfContent: c_type }),
 							...(domain && domain !== 'All' && { field: domain }),
 						},
@@ -138,7 +141,7 @@ export const getAipResource = async (req, res, next) => {
 						$match: {
 							deletedAt: null,
 							isActive: true,
-							...(date && { date: { $eq: new Date(date) } }),
+							...(dateRange && { date: dateRange }),
 							...(c_typeCamel && { typeOfContent: c_typeCamel }),
 							...(domainCamel && domain !== 'All' && { domain: domainCamel }),
 						},
@@ -204,7 +207,7 @@ export const getAipResource = async (req, res, next) => {
 					$match: {
 						isActive: true,
 						deletedAt: null,
-						...(date && { date: { $eq: new Date(date) } }),
+						...(dateRange && { date: dateRange }),
 						...(c_type && { typeOfContent: c_type }),
 						...(category && category !== 'aipUpdates' && { category }),
 						...(domain && domain !== 'All' && { domain }),
@@ -264,6 +267,7 @@ export const getOneAipResourceGallery = async (req, res, next) => {
 						_id: 0,
 						title: 1,
 						description: 1,
+						date: 1,
 						gallery: 1,
 					},
 				},

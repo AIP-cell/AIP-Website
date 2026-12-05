@@ -71,6 +71,8 @@ export const getHomePage = async (req, res, next) => {
 					isFeatured: true,
 				},
 			},
+			// Newest first, so recently added coverage leads the homepage carousel.
+			{ $sort: { date: -1, createdAt: -1 } },
 			{
 				$project: {
 					image: 1,

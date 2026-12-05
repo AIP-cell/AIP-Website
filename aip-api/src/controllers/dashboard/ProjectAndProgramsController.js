@@ -182,17 +182,22 @@ export const updateProject = async (req, res, next) => {
 				message: 'Pdf is mandatory',
 			});
 		}
-		projects.searchKeywords = tags;
+		const sanitizePartners = (val) => {
+		if (!val) return [];
+		const arr = Array.isArray(val) ? val : [val];
+		return arr.filter((p) => p && typeof p === 'string' && p.trim() !== '' && !p.includes("'") && !p.includes('['));
+	};
+
+	projects.searchKeywords = tags;
 		projects.title = title;
 		projects.date = date;
-		projects.partners = collaborations;
 		projects.category = category;
 		projects.description = description;
 		projects.field = domain;
 		projects.typeOfContent = typeOfContent;
 		projects.organisation = organisation;
 		projects.report = filePath;
-		projects.partners = partners;
+		projects.partners = sanitizePartners(partners);
 		projects.image = image;
 		projects.updatedBy = userId;
 		await projects.save();

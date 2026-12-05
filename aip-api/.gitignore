@@ -130,3 +130,9 @@ dist
 .pnp.*
 
 uploads
+
+# Environment files: never commit (all secrets live in .env on the server)
+.env
+.env.*
+**/.env
+**/.env.*
